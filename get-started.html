@@ -142,11 +142,11 @@
 
     <div class="guide-section" id="why-needed">
         <h2>Why is E2P Simulator needed?</h2>
-        
+
         <p>Many research areas such as biomedical, behavioral, education, and sports sciences are increasingly studying individual differences to build predictive models to personalize treatments, learning, and training. Identifying reliable biomarkers and other predictors is central to these efforts. Yet, several entrenched research practices continue to undermine the search for predictors:</p>
 
         <ul>
-            <li><strong>Difficulty interpreting effect sizes:</strong> The interpretation of effect sizes, which are critical for gauging real-world utility, is often reduced to arbitrary cutoffs (small/medium/large) without conveying their practical utility.</li>
+            <li><strong>Difficulty interpreting effect sizes:</strong> The interpretation of effect sizes is often reduced to arbitrary cutoffs (small/medium/large) that do not convey their practical utility.</li>
             <li><strong>Overlooked measurement reliability:</strong> Measurement noise attenuates both effect sizes and predictive performance, yet it is rarely accounted for in study design or interpretation of findings.</li>
             <li><strong>Neglected outcome base rate:</strong> Low base rate of outcomes can drastically limit predictive performance in real-world settings, but is rarely accounted for when evaluating the translational potential of prediction models.</li>
         </ul>
@@ -155,6 +155,16 @@
 
         <p>E2P Simulator is designed to address these fundamental challenges by placing measurement reliability and outcome base rate at the center of study planning and interpretation. It helps researchers understand how these factors jointly shape real-world predictive utility, and guides them in making more informed research decisions. For a detailed analysis of these issues in the context of psychiatry research, see <a href="https://elifesciences.org/reviewed-preprints/110646" target="_blank">Karvelis et al. (2026)</a>.</p>
 
+        <div class="research-figures">
+            <figure class="research-figure">
+                <img src="images/precision-psychiatry-pathway.jpg" width="1930" height="938" loading="lazy" decoding="async" alt="A pyramid progresses from individual differences through phenotyping and biomarker research to prediction models and precision psychiatry. Poor measurement reliability, overinterpretation of small effects, and neglected outcome base rates hinder successive stages.">
+                <figcaption><strong>Precision psychiatry: from individual differences to clinical prediction.</strong> The challenges illustrated here for precision psychiatry apply to biomedical research more broadly. Poor measurement reliability, overinterpreted small effects, and neglected outcome base rates can undermine progress toward clinically useful prediction. From <a href="https://elifesciences.org/reviewed-preprints/110646#fig1" target="_blank" rel="noopener noreferrer">Karvelis et al. (2026), Figure 1</a>.</figcaption>
+            </figure>
+            <figure class="research-figure">
+                <img src="images/research-questions-and-metrics.jpg" width="1958" height="862" loading="lazy" decoding="async" alt="Four research questions connect to increasingly informative metrics: whether an effect exists, using p-values and model evidence; how large it is, using effect sizes; how predictive it is, using sensitivity, specificity, ROC-AUC and R-squared; and its real-world predictive value and utility, using PPV, NPV, PR-AUC and Net Benefit with the outcome base rate.">
+                <figcaption><strong>Different levels of research questions with associated methods and metrics.</strong> E2P Simulator supports the progression from effect sizes to practical utility, translating predictive performance into predictive value and clinical utility while accounting for measurement reliability and outcome base rates. From <a href="https://elifesciences.org/reviewed-preprints/110646#fig2" target="_blank" rel="noopener noreferrer">Karvelis et al. (2026), Figure 2</a>.</figcaption>
+            </figure>
+        </div>
     </div>
 
     <div class="guide-section" id="how-to-use">
@@ -225,9 +235,7 @@
         <p>When using a predictor to classify cases into two groups, there are four possible outcomes: True Positives (TP), False Positives (FP), False Negatives (FN), and True Negatives (TN). These form the basis for all predictive metrics.</p>
         
         <div id="predictive-metrics-diagram" style="text-align: center; margin: 8px 0 24px;">
-            <a href="images/prediction_metrics.png" aria-label="Open full-size figure: Prediction metrics diagram showing confusion matrix and all derived metrics">
-                <img src="images/prediction_metrics.png" alt="Prediction metrics diagram showing confusion matrix and all derived metrics" class="screenshot" style="max-width: 100%; width: 100%;">
-            </a>
+            <img src="images/prediction_metrics.png" alt="Prediction metrics diagram showing confusion matrix and all derived metrics" class="screenshot" style="max-width: 100%; width: 100%;">
         </div>
         
         <p>The image above illustrates how these four outcomes are used to derive classification metrics. On the left, you can see how negative (e.g., controls) and positive (e.g., cases) distributions overlap and how a classification threshold (red line) creates these four outcomes. On the right, you can see the confusion matrix and the formulas for key metrics derived from it. Note how some metrics have multiple names (e.g., sensitivity/recall/TPR, precision/PPV) – this reflects how the same concepts are referred to differently across fields like medicine, cognitive science, and machine learning.</p>
@@ -247,9 +255,7 @@
         <h3 id="threshold-metrics">Threshold-Independent Metrics</h3>
         
         <div id="aucs-diagram" style="float: right; margin: 0 0 20px 20px;">
-            <a href="images/aucs.png" aria-label="Open full-size figure: ROC and Precision-Recall curves showing AUC calculation">
-                <img src="images/aucs.png" alt="ROC and Precision-Recall curves showing AUC calculation" class="screenshot" style="max-width: 280px; width: 280px;">
-            </a>
+            <img src="images/aucs.png" alt="ROC and Precision-Recall curves showing AUC calculation" class="screenshot" style="max-width: 280px; width: 280px;">
         </div>
         
         <p>Some metrics evaluate performance across all possible thresholds and can serve as a better summary of the overall model performance. These include:</p>
@@ -274,9 +280,7 @@
         <p>Decision Curve Analysis (<a href="https://pubmed.ncbi.nlm.nih.gov/17099194/" target="_blank">Vickers & Elkin, 2006</a>) evaluates the clinical utility of a predictive model or a single predictor by explicitly balancing the costs of false positives against the benefits of true positives.</p>
         
         <div id="dca-diagram" style="float: right; margin: 0 0 20px 20px;">
-            <a href="images/dca.png" aria-label="Open full-size figure: Decision Curve Analysis example showing net benefit curves and shaded areas representing different strategies">
-                <img src="images/dca.png" alt="Decision Curve Analysis example showing net benefit curves and shaded areas representing different strategies" class="screenshot" style="max-width: 320px; width: 320px;">
-            </a>
+            <img src="images/dca.png" alt="Decision Curve Analysis example showing net benefit curves and shaded areas representing different strategies" class="screenshot" style="max-width: 320px; width: 320px;">
         </div>
         
         <p>A DCA plot typically includes three key curves:</p>
@@ -325,7 +329,7 @@
        <div class="guide-section" id="predictive-utility-analysis">
         <h2>Predictive Utility Analysis</h2>
         
-        <p>Predictive utility analysis consists of two key components: (1) estimating real-world predictive value and clinical utility of research findings by accounting for the outcome base rate, and (2) determining how much performance is lost due to measurement reliability.</p>
+        <p>Predictive utility analysis, introduced in <a href="https://elifesciences.org/reviewed-preprints/110646" target="_blank" rel="noopener noreferrer">Karvelis et al. (2026)</a>, consists of two key components: (1) estimating real-world predictive value and clinical utility of research findings by accounting for the outcome base rate, and (2) determining how much performance is lost due to measurement reliability.</p>
         
         <p>Predictive utility analysis can be applied in two main scenarios: interpreting existing research findings and planning new studies. Each scenario follows a different workflow, as outlined below.</p>
 
@@ -369,7 +373,7 @@
        <div class="guide-section guide-section--examples" id="examples">
         <h2>Quick Start Examples</h2>
         
-        <p>To further clarify how the tool can be used and to demonstrate its utility, we provide some specific examples.</p>
+        <p>To further clarify how the tool can be used and to demonstrate its utility, we provide some specific examples. For more details about these examples, see: <a href="https://elifesciences.org/reviewed-preprints/110646" target="_blank" rel="noopener noreferrer">Karvelis et al. (2026)</a>.</p>
 
         <h3>Example 1. Diagnostic Prediction: FDA-Cleared Biomarker for Alzheimer's Disease</h3>
         <p> Recently, <a href="https://www.fda.gov/news-events/press-announcements/fda-clears-first-blood-test-used-diagnosing-alzheimers-disease" target="_blank">FDA has cleared</a> plasma p-tau217/Aβ42 ratio for assessing amyloid positivity, which is a key criterion for Alzheimer's diagnosis. Let us unpack this example in E2P Simulator as an anchor for all other examples. We will use the <a href="https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242706.pdf" target="_blank">report</a> that FDA clearance was based on as a reference for the parameters.

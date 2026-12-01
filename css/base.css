@@ -1064,6 +1064,43 @@ body.get-started-page {
     text-decoration: underline;
 }
 
+.research-figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px 0 0;
+}
+
+.guide-section .research-figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.research-figure img {
+    display: block;
+    border: 1px solid #d9dde2;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+}
+
+.research-figure figcaption {
+    margin-top: 12px;
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 699px) {
+    .research-figures {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .get-started-page h1 {
     margin-top: 28px;
     margin-bottom: 16px;
