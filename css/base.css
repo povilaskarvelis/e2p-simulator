@@ -45,6 +45,13 @@ h1.page-intro-title {
 /* ==========================================================================
    Header Styles
    ========================================================================== */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../fonts/bricolage-grotesque-wordmark.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
 .site-header {
     --header-title-gap: clamp(32px, 4vw, 48px);
     display: flex;
@@ -65,8 +72,10 @@ h1.page-intro-title {
 .site-title {
     display: inline-flex;
     align-items: center;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 1.625rem;
+    letter-spacing: -0.035em;
     color: #333;
     text-decoration: none;
 }
@@ -1603,7 +1612,7 @@ input[type="range"].criterion-slider::-moz-range-thumb {
     }
     
     .site-title {
-        font-size: 1.1rem !important;
+        font-size: 1.2rem !important;
     }
     
     .site-title img {

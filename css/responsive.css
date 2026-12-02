@@ -415,7 +415,7 @@ body.get-started-page {
     }
 
     .site-title {
-        font-size: 1.05rem !important;
+        font-size: clamp(1.05rem, 4.6vw, 1.15rem) !important;
     }
 
     .site-title img {
